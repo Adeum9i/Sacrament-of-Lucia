@@ -6,4 +6,4 @@ After Lucia first reads her birth mother’s letter, let the player reopen it fr
 
 ## Story continuity
 
-An older nun finds newborn Lucia at Saint Gabriel’s Monastery. Use the opening illustration in public/assets/foundling.png as her visual reference.
+An older nun finds a newborn at Saint Gabriel’s Monastery, names her Lucia and finds a family to adopt her. The letter is first revealed during chapel gameplay. Use the opening illustration in public/assets/foundling.png as her visual reference.

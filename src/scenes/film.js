@@ -40,6 +40,7 @@ export async function playFilm(name, done, read) {
   try {
     const response = await fetch("./assets/" + name + ".mp4", {
       signal: request.signal,
+      cache: "no-cache",
     });
     if (!response.ok) throw Error("Missing film");
     const blob = await response.blob();

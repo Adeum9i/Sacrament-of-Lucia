@@ -19,8 +19,8 @@ const films = {
     [
       baby,
       0.68,
-      "Lucia’s name was stitched into her blanket.",
-      "Tucked inside was a letter from her mother.",
+      "The nun named her Lucia",
+      "and found a family to adopt her.",
     ],
     [
       home,
@@ -75,14 +75,14 @@ const films = {
     [
       abbey,
       0.23,
-      "On her eighteenth birthday, the abbess laid",
-      "her mother’s letter on the altar.",
+      "On her eighteenth birthday, Lucia stood",
+      "before the altar at Saint Gabriel’s.",
     ],
     [
       gates,
       0.25,
-      "Lucia took up her staff. Her search for her mother",
-      "would begin with the words inside that letter.",
+      "She took up her staff and set out",
+      "to find her birth mother.",
     ],
   ],
 };

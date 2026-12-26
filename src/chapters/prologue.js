@@ -3,7 +3,7 @@ export function memories(token) {
   return [
     [
       "The midnight bell",
-      "An older nun found a newborn on the steps of Saint Gabriel’s Monastery. Lucia’s name was stitched into the blanket in blue thread. Tucked inside was a letter from her mother.",
+      "An older nun found a newborn on the steps of Saint Gabriel’s Monastery. The nun named her Lucia and found a family to adopt her.",
     ],
     [
       "A home by the forge",
@@ -28,12 +28,12 @@ export function memories(token) {
       "“Your birth mother was human,” the abbess told her. “Your father was a demon.” For two years the sisters trained Lucia to hunt the creatures whose blood she shared.",
     ],
     [
-      "The letter",
-      "On Lucia’s eighteenth birthday, the abbess laid a letter on the altar. “Your mother left this with you. She made me promise to wait until today.”",
+      "Eighteen",
+      "On her eighteenth birthday, Lucia stood before the altar at Saint Gabriel’s.",
     ],
     [
       "The first hunt",
-      "Beyond the monastery, demons circled the valley. Lucia took up her staff. First she would read her mother’s words. Then she would hunt whatever stood between them.",
+      "Beyond the monastery, demons circled the valley. Lucia took up her staff. She would find her birth mother and hunt the demons that preyed on the living.",
     ],
   ];
 }
