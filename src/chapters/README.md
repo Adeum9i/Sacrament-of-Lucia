@@ -1,0 +1,1 @@
+Add chapter definitions here when development begins. Reference maps by stable IDs from src/maps/index.js. Keep narrative progress separate from scene instances and migrate the versioned save before introducing new required fields.
