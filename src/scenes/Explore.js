@@ -15,7 +15,7 @@ export class Explore extends Phaser.Scene {
     this.leaving = false;
     this.map = maps.get(data.map);
     render(this, this.map, reduced());
-    this.hero = lucia(this).setPosition(data.x, data.y);
+    this.hero = lucia(this).setDepth(1).setPosition(data.x, data.y);
     this.direction = controls(this, el("stick"));
     const camera = this.cameras.main;
     const resize = () => {
@@ -70,7 +70,7 @@ export class Explore extends Phaser.Scene {
     const oldX = this.state.x,
       oldY = this.state.y;
     move(this.map, this.state, x, y, delta);
-    this.hero.setPosition(this.state.x, this.state.y).setDepth(this.state.y);
+    this.hero.setPosition(this.state.x, this.state.y);
     this.hero.step(this.state.x - oldX, this.state.y - oldY, reduced());
   }
 }

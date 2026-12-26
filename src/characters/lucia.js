@@ -14,10 +14,10 @@ export function lucia(scene) {
   const shadow = scene.add.ellipse(0, 0, 96, 21, 0x11091b, 0.53);
   const body = scene.add.image(0, 0, "lucia", "pose0").setScale(0.174);
   const aura = scene.add.graphics();
-  for (let r = 40; r > 0; r -= 3)
-    aura.fillStyle(0x409bff, 0.063).fillCircle(0, 0, r);
+  for (let r = 11; r > 0; r -= 3)
+    aura.fillStyle(0x409bff, 0.045).fillCircle(0, 0, r);
   aura.setBlendMode(Phaser.BlendModes.ADD);
-  const hero = scene.add.container(0, 0, [shadow, body, aura]);
+  const hero = scene.add.container(0, 0, [shadow, aura, body]);
   let phase = 0;
   hero.step = (dx, dy, still) => {
     const distance = Math.hypot(dx, dy);

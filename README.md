@@ -2,7 +2,7 @@
 A gothic dark fantasy RPG following Lucia, a half-demon nun confronting the seven deadly sins.
 Lucia has platinum blonde hair, angel-blue eyes and an all-black outfit. She carries a staff with a silver ring and a blue crystal.
 
-## The Sacrament of Lucia · 0.0.2
+## The Sacrament of Lucia · 0.0.3
 
 Use Node 24. Run `npm ci`, then `npm run dev`. Rotate phones to landscape. Start New Game and explore Saint Gabriel’s Chapel with WASD, arrows or the lower joystick. Settings can move the joystick to the right and reduce animation.
 
