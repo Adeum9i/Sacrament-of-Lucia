@@ -1,3 +1,5 @@
+import { bindAtlas } from "./atlas.js";
+import { destination, discoveries, nearbyExit } from "../systems/travel.js";
 import { letter } from "../chapters/prologue.js";
 import Phaser from "phaser";
 import { maps } from "../maps/index.js";
@@ -12,8 +14,10 @@ export class Explore extends Phaser.Scene {
     super("Explore");
   }
   create(data) {
-    this.state = { ...data };
+    this.state = { ...data, visited: discoveries(data) };
     this.leaving = false;
+    // Old saves can place Lucia directly on a newly added exit.
+    this.onExit = Boolean(nearbyExit(this.state));
     this.map = maps.get(data.map);
     render(this, this.map, reduced());
     this.hero = lucia(this).setDepth(1).setPosition(data.x, data.y);
@@ -36,11 +40,34 @@ export class Explore extends Phaser.Scene {
     status.textContent = "";
     let timer;
     const save = () => write("save", this.state);
+    this.travel = (id, walking = false) => {
+      if (this.leaving) return;
+      const next = destination(this.state, id, walking);
+      if (!next) return;
+      this.discovery = !this.state.visited.includes(id);
+      this.leaving = true;
+      el("hud").inert = true;
+      const duration = reduced() ? 0 : 240;
+      if (duration) camera.fadeOut(duration);
+      this.time.delayedCall(duration, () => this.scene.restart(next));
+    };
+    el("hud").inert = false;
+    bindAtlas(this.state, this.travel);
     const objective = () => {
       el("journal").hidden = !this.state.readLetter;
-      el("objective").textContent = this.state.readLetter
-        ? "Find Isabella"
-        : "Approach the altar";
+      const onward = this.map.exits.find(
+        (e) => !this.state.visited.includes(e.to),
+      );
+      el("objective").textContent =
+        data.map !== "chapel"
+          ? onward
+            ? onward.arrow + " " + maps.get(onward.to).label
+            : this.state.readLetter
+              ? "Find Isabella"
+              : "Return to the chapel"
+          : this.state.readLetter
+            ? "Find Isabella"
+            : "Approach the altar";
     };
     objective();
     function openLetter() {
@@ -88,15 +115,32 @@ export class Explore extends Phaser.Scene {
       this.time.delayedCall(duration, () => this.scene.start("Title"));
     };
     if (!save()) status.textContent = "Storage unavailable";
+    else if (this.discovery) {
+      status.textContent = "✦ Fast travel unlocked · " + this.map.label;
+      timer = this.time.delayedCall(2200, () => (status.textContent = ""));
+    }
+    this.discovery = false;
   }
   update(time, delta) {
-    if (this.leaving || el("letter").open || innerHeight > innerWidth) return;
+    if (
+      this.leaving ||
+      el("letter").open ||
+      el("atlas").open ||
+      innerHeight > innerWidth
+    )
+      return;
     const [x, y] = this.direction();
     const oldX = this.state.x,
       oldY = this.state.y;
     move(this.map, this.state, x, y, delta);
     this.hero.setPosition(this.state.x, this.state.y);
-    el("inspect").hidden = this.state.y > -95 || Math.abs(this.state.x) > 145;
+    el("inspect").hidden =
+      this.state.map !== "chapel" ||
+      this.state.y > -95 ||
+      Math.abs(this.state.x) > 145;
+    const exit = nearbyExit(this.state);
+    if (exit && !this.onExit) this.travel(exit.to, true);
+    this.onExit = Boolean(exit);
     this.hero.step(this.state.x - oldX, this.state.y - oldY, reduced());
   }
 }

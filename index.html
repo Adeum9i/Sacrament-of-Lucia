@@ -26,7 +26,7 @@
           ><button id="settings">Settings</button>
         </nav>
       </div>
-      <small>v0.0.6</small>
+      <small>v0.0.7</small>
     </section>
     <dialog id="options">
       <form method="dialog">
@@ -86,6 +86,14 @@
         ><button value="no">Cancel</button>
       </form>
     </dialog>
+    <dialog id="atlas" aria-labelledby="mapTitle">
+      <div class="binding">
+        <h2 id="mapTitle">✥ World Map</h2>
+        <button id="closeMap" autofocus>Close</button>
+      </div>
+      <div id="pins"></div>
+      <div id="mapHint"></div>
+    </dialog>
     <section id="hud" hidden>
       <div id="place">
         <div id="location"></div>
@@ -93,6 +101,7 @@
       </div>
       <button id="inspect" hidden>Read letter</button>
       <div id="actions">
+        <button id="mapButton">Map</button>
         <button id="journal" hidden>Journal</button
         ><button id="save">Save</button><button id="exit">Menu</button>
       </div>

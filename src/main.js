@@ -1,3 +1,4 @@
+import { maps } from "./maps/index.js";
 import "@fontsource/kaushan-script/latin-400.css";
 import Phaser from "phaser";
 import "@fontsource/cinzel/latin-400.css";
@@ -13,7 +14,8 @@ class Boot extends Phaser.Scene {
       (p) => (document.querySelector("progress").value = p),
     );
     this.load.image("portrait", "./assets/title.png");
-    this.load.image("chapel", "./assets/chapel.png");
+    for (const { texture } of maps.values())
+      this.load.image(texture, "./assets/" + texture + ".png");
     this.load.image("lucia", "./assets/lucia.png");
   }
   create() {

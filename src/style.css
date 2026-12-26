@@ -497,3 +497,92 @@ button[hidden] {
     max-width: 41vw;
   }
 }
+#atlas {
+  padding: 0;
+  width: min(94vw, 1100px, 177dvh);
+  max-height: 96dvh;
+  max-width: 96vw;
+  border: 2px solid #b89658;
+}
+#atlas #closeMap {
+  margin: 0;
+  width: auto;
+  height: 44px;
+  letter-spacing: 0.1em;
+  font-size: 13px;
+}
+#pins {
+  position: relative;
+  height: min(46vw, calc(92dvh - 94px), 550px);
+  background-position: center;
+  background-size: 100% 100%;
+}
+#pins button {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 23%;
+  max-width: 166px;
+  height: auto;
+  min-height: 46px;
+  flex-direction: column;
+  gap: 1px;
+  letter-spacing: 0.05em;
+  font-size: clamp(11px, 1.6vw, 16px);
+  background: #211311f5;
+  border: 1px solid #ffc873;
+  color: #ffe4b1;
+  box-shadow: 0 3px 7px #28130699;
+  margin: 0;
+  padding: 4px;
+  opacity: 1;
+}
+#pins button:disabled {
+  background: #332820ea;
+  color: #eee1c8;
+  border-color: #574233;
+}
+#pins button[aria-current] {
+  background: #6c1618;
+  border: 2px solid #ffdf94;
+  color: #fff3cb;
+}
+#pins em {
+  font: italic clamp(12px, 1.6vw, 16px) Georgia;
+  text-transform: none;
+  letter-spacing: 0;
+}
+#mapHint {
+  font: italic clamp(14px, 1.8vw, 18px) Georgia;
+  padding: 8px;
+}
+@media (max-width: 850px) {
+  #actions {
+    gap: 4px;
+  }
+  #actions button {
+    padding: 0 8px;
+    letter-spacing: 0.02em;
+  }
+  #place {
+    max-width: 40vw;
+  }
+}
+@media (max-width: 620px) {
+  #actions button {
+    padding: 0 5px;
+    font-size: 11px;
+  }
+  #place {
+    font-size: 10px;
+    padding: 5px;
+  }
+  #objective {
+    font-size: 12px;
+  }
+}
+output:not(:empty) {
+  padding: 6px 14px;
+  text-align: center;
+  font-size: clamp(12px, 1.6vw, 18px);
+  border-block: 1px solid #bf9158;
+}

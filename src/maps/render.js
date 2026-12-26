@@ -1,3 +1,4 @@
+import { maps } from "./index.js";
 import Phaser from "phaser";
 function lightTexture(scene) {
   if (scene.textures.exists("light")) return;
@@ -15,7 +16,7 @@ export function render(scene, map, reduced) {
   lightTexture(scene);
   const { x, y } = map.bounds;
   scene.add.image(x, y, map.texture).setOrigin(0);
-  const lights = [
+  const lights = map.lights ?? [
     [618, 188, 100],
     [378, 354, 143],
     [303, 400, 106],
@@ -43,6 +44,27 @@ export function render(scene, map, reduced) {
           ease: "Sine.inOut",
         });
     }
+  }
+  for (const exit of map.exits) {
+    const marker = scene.add
+      .ellipse(exit.x, exit.y, 148, 56, 0x301509, 0.65)
+      .setStrokeStyle(3, 0xf7c877);
+    scene.add
+      .text(exit.x, exit.y, exit.arrow + " " + maps.get(exit.to).label, {
+        font: "bold 22px Georgia",
+        color: "#ffe0a1",
+        stroke: "#200e08",
+        strokeThickness: 5,
+      })
+      .setOrigin(0.5);
+    if (!reduced)
+      scene.tweens.add({
+        targets: marker,
+        alpha: 0.55,
+        duration: 950,
+        yoyo: true,
+        repeat: -1,
+      });
   }
   if (reduced) return;
   // Slow incense and drifting gold dust in the window light.
