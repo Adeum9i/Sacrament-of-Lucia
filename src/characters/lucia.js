@@ -10,12 +10,12 @@ export function lucia(scene) {
     .fillRect(-2, -42, 3, 9)
     .fillRect(-5, -40, 9, 2);
   const angelBlue = 0x61caff;
-  g.fillStyle(0x08080e)
+  g.fillStyle(0xe9d2b4)
     .fillCircle(0, -54, 14)
     .fillTriangle(-13, -57, -21, -26, 4, -49);
   g.fillStyle(0xf2bc99).fillEllipse(4, -51, 16, 17);
-  g.fillStyle(0x111119).fillTriangle(-11, -59, 13, -63, -6, -48);
-  g.fillStyle(0x323342).fillTriangle(-11, -59, -2, -66, -7, -60);
+  g.fillStyle(0xffeac9).fillTriangle(-11, -59, 13, -63, -6, -48);
+  g.fillStyle(0xfff8e9).fillTriangle(-11, -59, -2, -66, -7, -60);
   for (const x of [2, 10]) {
     g.fillStyle(0x10182f).fillCircle(x, -52, 2.4);
     g.fillStyle(angelBlue).fillCircle(x, -52, 1.7);
