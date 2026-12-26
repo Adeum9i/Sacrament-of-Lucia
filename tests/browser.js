@@ -32,13 +32,19 @@ try {
       await p.click("#readFilm");
     }
     assert(await p.isHidden("#choices"));
-    assert.match(await p.innerText("#copy"), /newborn/);
+    assert.match(
+      await p.innerText("#copy"),
+      /Sister Agness.*newborn.*Seraphina/,
+    );
     await p.waitForTimeout(460);
     await p.screenshot({ path: "/tmp/baby" + mobile + ".png" });
     await p.click("#next");
     assert.match(await p.innerText("#copy"), /iron cross.*lavender/);
     await p.click("#next");
-    assert.match(await p.innerText("#copy"), /buried/);
+    assert.match(
+      await p.innerText("#copy"),
+      /market.*groceries.*on fire.*sisters were already there/,
+    );
     await p.click("#next");
     await p.click(mobile ? "[data-token=lavender]" : "[data-token=cross]");
     assert.match(await p.innerText("#copy"), mobile ? /sachet/ : /hammer/);

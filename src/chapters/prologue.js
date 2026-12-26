@@ -3,7 +3,7 @@ export function memories(token) {
   return [
     [
       "The midnight bell",
-      "An older nun found a newborn on the steps of Saint Gabriel’s Monastery. The nun named her Lucia and found a family to adopt her.",
+      "Sister Agness found a newborn at Saint Gabriel’s Monastery and brought her to Mother Superior Seraphina. Mother Seraphina named her Lucia and found a family to adopt her.",
     ],
     [
       "A home by the forge",
@@ -11,21 +11,21 @@ export function memories(token) {
     ],
     [
       "Sixteen winters",
-      "At sixteen, Lucia came home to a cold forge. Someone had murdered both her parents. She buried them side by side. Long after the rain began, she stood between their graves.",
+      "At sixteen, Lucia returned from the market with a basket of groceries. Her home was on fire. Her parents had been murdered. The sisters were already there to take her back to Saint Gabriel’s. They had always known someone would come for the family.",
     ],
     [
       "A keepsake",
-      "After the burial, Lucia set out for Saint Gabriel’s. What did she carry to remember her parents by?",
+      "As the sisters led Lucia away, which memory of her parents did she hold on to?",
     ],
     [
       "The road home",
       forge
-        ? "As she walked, Lucia ran her thumb over a dent in the iron cross. She remembered the day her hammer slipped and her father told her to leave the mark."
-        : "As she walked, Lucia pressed the sachet to her cheek. For a moment she was back in the kitchen, threading a needle while her mother stripped lavender from the stems.",
+        ? "Lucia thought of the dent in the iron cross. She remembered the day her hammer slipped and her father told her to leave the mark."
+        : "Lucia remembered the scent of the lavender sachet. For a moment she was back in the kitchen, threading a needle while her mother stripped lavender from the stems.",
     ],
     [
       "The confession",
-      "“Your birth mother was human,” the abbess told her. “Your father was a demon.” For two years the sisters trained Lucia to hunt the creatures whose blood she shared.",
+      "“Your birth mother was human,” Mother Seraphina told her. “Your father was a demon.” For two years the sisters trained Lucia to hunt the creatures whose blood she shared.",
     ],
     [
       "Eighteen",

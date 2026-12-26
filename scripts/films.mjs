@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 const work = mkdtempSync(tmpdir() + "/lucia-");
 const baby = ["foundling", 0, 0, 1254];
 const home = ["prologue", 630, 0, 620];
-const graves = ["prologue", 0, 630, 620];
+const fire = ["fire", 0, 0, 1664];
 const gates = ["prologue", 630, 630, 620];
 const abbey = ["chapel", 0, 0, 1536];
 const films = {
@@ -13,13 +13,13 @@ const films = {
     [
       baby,
       0.25,
-      "An older nun found a newborn in the snow",
-      "on the steps of Saint Gabriel’s Monastery.",
+      "Sister Agness found a newborn",
+      "at Saint Gabriel’s Monastery.",
     ],
     [
       baby,
       0.68,
-      "The nun named her Lucia",
+      "Mother Seraphina named her Lucia",
       "and found a family to adopt her.",
     ],
     [
@@ -41,24 +41,30 @@ const films = {
       "of dried lavender to keep beneath her pillow.",
     ],
     [
-      graves,
-      0.04,
-      "At sixteen, Lucia came home to a cold forge.",
-      "Someone had murdered both her parents.",
+      fire,
+      0,
+      "At sixteen, Lucia returned from the market",
+      "with a basket of groceries. Her home was on fire.",
     ],
     [
-      graves,
-      0.78,
-      "She buried them side by side.",
-      "It was still raining when she left.",
+      ["fire", 312, 30, 1300],
+      0,
+      "Her parents had been murdered.",
+      "The sisters were already there, waiting for her.",
+    ],
+    [
+      ["fire", 944, 134, 720],
+      0,
+      "They had always known that one day",
+      "someone would come for the family.",
     ],
   ],
   calling: [
     [
       abbey,
       0,
-      "Lucia returned to Saint Gabriel’s.",
-      "There, the abbess told her the truth.",
+      "The sisters took Lucia back to Saint Gabriel’s.",
+      "There, Mother Seraphina told her the truth.",
     ],
     [
       ["title", 0, 0, 1664],
@@ -93,7 +99,8 @@ for (const [film, shots] of Object.entries({
   for (const [i, [[art, x, y, w], focus, a, b]] of shots.entries()) {
     const path = work + "/" + film + i;
     const h = 2 * Math.floor((w * 9) / 32);
-    const height = art === "chapel" ? 1024 : art === "title" ? 940 : w;
+    const height =
+      art === "chapel" ? 1024 : ["title", "fire"].includes(art) ? 940 : w;
     const start = 2 * Math.floor((y + (height - h) * focus) / 2);
     const lines = [a, b].map((line, n) => {
       writeFileSync(path + n + ".txt", line);

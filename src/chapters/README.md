@@ -6,4 +6,4 @@ After Lucia first reads her birth mother’s letter, let the player reopen it fr
 
 ## Story continuity
 
-An older nun finds a newborn at Saint Gabriel’s Monastery, names her Lucia and finds a family to adopt her. The letter is first revealed during chapel gameplay. Use the opening illustration in public/assets/foundling.png as her visual reference.
+Sister Agness, the older nun, finds the newborn at Saint Gabriel’s and brings her to Mother Superior Seraphina, who names her Lucia. In the game, Seraphina arranges her adoption by a blacksmith and an herbalist. At sixteen Lucia returns from buying groceries and finds her home on fire. The sisters anticipated the attack and are waiting to take her back to the monastery. The letter is first revealed during chapel gameplay. Use the opening illustration in public/assets/foundling.png as her visual reference.

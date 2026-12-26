@@ -44,25 +44,20 @@ export function prologue(saved, start) {
     el("next").textContent =
       index === pages?.length - 1 ? "Enter chapel" : "Next";
     el("skip").hidden = index === pages?.length - 1;
-    const frame = [0, 1, 2, 1, 2, 4, 5, 3][index] ?? 1;
-    art.style.backgroundImage =
-      frame === 0
-        ? 'url("./assets/foundling.png")'
-        : frame === 4
-          ? 'url("./assets/title.png")'
-          : frame === 5
-            ? 'url("./assets/chapel.png")'
-            : 'url("./assets/prologue.png")';
-    art.style.backgroundSize =
-      frame === 0 || frame >= 4 ? "cover" : "200% 200%";
-    art.style.backgroundPosition =
-      frame === 4
-        ? "80% center"
-        : frame === 5
-          ? "center top"
-          : (frame % 2 ? "right" : "left") +
-            " " +
-            (frame > 1 ? "bottom" : "top");
+    const panels = [
+      ["foundling", "center"],
+      ["prologue", "right top"],
+      ["fire", "center"],
+      ["prologue", "right top"],
+      ["fire", "right center"],
+      ["title", "80% center"],
+      ["chapel", "center top"],
+      ["prologue", "right bottom"],
+    ];
+    const [asset, position] = panels[index];
+    art.style.backgroundImage = 'url("./assets/' + asset + '.png")';
+    art.style.backgroundSize = asset === "prologue" ? "200% 200%" : "cover";
+    art.style.backgroundPosition = position;
     if (!reduced())
       art.animate([{ opacity: 0.3 }, { opacity: 1 }], { duration: 420 });
     el("leaf").scrollTop = 0;

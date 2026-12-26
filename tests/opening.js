@@ -18,7 +18,7 @@ try {
   assert(
     await p
       .locator("video")
-      .evaluate((v) => v.paused && Math.abs(v.duration - 65) < 0.3),
+      .evaluate((v) => v.paused && Math.abs(v.duration - 70) < 0.3),
   );
   await p.locator("video").evaluate((v) => (v.currentTime = v.duration - 0.8));
   await p.tap("#pauseFilm");
