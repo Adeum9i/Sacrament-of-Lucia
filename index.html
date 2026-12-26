@@ -26,7 +26,7 @@
           ><button id="settings">Settings</button>
         </nav>
       </div>
-      <small>v0.0.5</small>
+      <small>v0.0.6</small>
     </section>
     <dialog id="options">
       <form method="dialog">
@@ -67,11 +67,16 @@
         </div>
       </div>
     </section>
-    <dialog id="letter">
+    <dialog id="letter" aria-labelledby="letterTitle">
       <form method="dialog">
-        <h2>Isabella’s letter</h2>
-        <p id="message"></p>
-        <button>Close</button>
+        <div class="binding">
+          <h2 id="letterTitle">✠ Isabella’s letter</h2>
+          <button id="printToggle" type="button" aria-pressed="false">
+            Print
+          </button>
+          <button id="closeLetter" autofocus>Close</button>
+        </div>
+        <p id="message" tabindex="0" aria-label="Letter from Isabella"></p>
       </form>
     </dialog>
     <dialog id="confirm">
@@ -88,7 +93,8 @@
       </div>
       <button id="inspect" hidden>Read letter</button>
       <div id="actions">
-        <button id="save">Save</button><button id="exit">Menu</button>
+        <button id="journal" hidden>Journal</button
+        ><button id="save">Save</button><button id="exit">Menu</button>
       </div>
       <div id="stick"><div></div></div>
       <output></output>

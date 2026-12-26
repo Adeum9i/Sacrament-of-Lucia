@@ -1,3 +1,4 @@
+import "@fontsource/kaushan-script/latin-400.css";
 import Phaser from "phaser";
 import "@fontsource/cinzel/latin-400.css";
 import "@fontsource/cinzel/latin-600.css";

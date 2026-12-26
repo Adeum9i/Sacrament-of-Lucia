@@ -53,13 +53,16 @@ export function prologue(saved, start) {
       ["fire", "right bottom"],
       ["prologue", "right top"],
       ["prologue", "right top"],
-      ["title", "80% center"],
       ["chapel", "center top"],
+      ["training", "left top"],
+      ["training", "right top"],
+      ["training", "left bottom"],
+      ["training", "right bottom"],
       ["prologue", "right bottom"],
     ];
     const [asset, position] = panels[index];
     art.style.backgroundImage = 'url("./assets/' + asset + '.png")';
-    art.style.backgroundSize = ["prologue", "fire"].includes(asset)
+    art.style.backgroundSize = ["prologue", "fire", "training"].includes(asset)
       ? "200% 200%"
       : "cover";
     art.style.backgroundPosition = position;

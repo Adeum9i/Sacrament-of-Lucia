@@ -37,14 +37,24 @@ export class Explore extends Phaser.Scene {
     let timer;
     const save = () => write("save", this.state);
     const objective = () => {
+      el("journal").hidden = !this.state.readLetter;
       el("objective").textContent = this.state.readLetter
         ? "Find Isabella"
         : "Approach the altar";
     };
     objective();
-    el("inspect").onclick = () => {
+    function openLetter() {
       el("message").textContent = letter;
       el("letter").showModal();
+      el("message").scrollTop = 0;
+    }
+    el("journal").onclick = openLetter;
+    el("printToggle").onclick = () => {
+      const printed = el("message").classList.toggle("printed");
+      el("printToggle").setAttribute("aria-pressed", String(printed));
+    };
+    el("inspect").onclick = () => {
+      openLetter();
       this.state.readLetter = true;
       objective();
       if (!save()) status.textContent = "Storage unavailable";

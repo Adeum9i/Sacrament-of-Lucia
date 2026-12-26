@@ -326,20 +326,12 @@ aside {
   margin: 2vh 0;
   outline: none;
 }
-#copy,
-#message {
+#copy {
   font:
     clamp(16px, 2vw, 30px)/1.45 Georgia,
     serif;
   color: #f7e5d0;
   margin: 2vh 0 4vh;
-}
-#letter {
-  max-width: min(90vw, 640px);
-  touch-action: pan-y;
-}
-#message {
-  font-size: clamp(16px, 1.5vw, 21px);
 }
 #book button {
   letter-spacing: 0.06em;
@@ -422,4 +414,86 @@ button[hidden] {
   font-size: 13px;
   letter-spacing: 0.1em;
   padding: 0 14px;
+}
+#letter {
+  width: min(790px, 86vw);
+  max-width: 100%;
+  padding: 0;
+  border: 2px solid #a17b49;
+  box-shadow: 0 16px 64px #000c;
+  overflow: hidden;
+}
+#letter form {
+  display: flex;
+  flex-direction: column;
+  height: min(88dvh, 860px);
+}
+.binding {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  background: linear-gradient(#431b1a, #230d10);
+  border-bottom: 2px solid #ad8453;
+}
+.binding h2 {
+  margin: 0 auto 0 6px;
+  font-weight: 400;
+  font-size: clamp(15px, 2.4vw, 24px);
+}
+#letter button {
+  background: #190e0e66;
+  border: 1px solid #bd975f88;
+  width: auto;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  margin: 0;
+  padding: 0 12px;
+  height: 44px;
+}
+#letter button[aria-pressed="true"] {
+  background: #eed4a4;
+  color: #381c0f;
+  text-shadow: none;
+}
+#message {
+  margin: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  padding: clamp(22px, 4vw, 46px) 8%;
+  white-space: pre-line;
+  text-align: left;
+  color: #362015;
+  font:
+    clamp(21px, 2.7vw, 27px)/1.58 "Kaushan Script",
+    cursive;
+  background:
+    radial-gradient(ellipse at 4% 6%, #8b4a1938, transparent 24%),
+    radial-gradient(ellipse at 85% 90%, #c7925244, transparent 36%),
+    linear-gradient(96deg, #d4ac72, #fae6bc 20%, #efd5a4 80%, #d5ad76);
+  box-shadow:
+    inset 0 0 25px #68331280,
+    inset 0 0 0 7px #905b2922;
+  scrollbar-color: #794323 #d4ac72;
+}
+#message.printed {
+  font:
+    clamp(18px, 2.4vw, 23px)/1.55 Georgia,
+    serif;
+}
+#message::first-line {
+  color: #792919;
+}
+@media (max-width: 740px) {
+  #actions {
+    gap: 4px;
+  }
+  #actions button {
+    padding: 0 7px;
+    letter-spacing: 0.02em;
+  }
+  #place {
+    max-width: 41vw;
+  }
 }

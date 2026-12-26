@@ -37,11 +37,23 @@ export function memories(token) {
     ],
     [
       "The confession",
-      "“Your birth mother was human,” Mother Seraphina told her. “Your father was a demon.” For two years the sisters trained Lucia to hunt the creatures whose blood she shared.",
+      "“Your birth mother was human,” Mother Seraphina told her. “Your father was a demon.”",
+    ],
+    [
+      "The cloister",
+      "For two years, the sisters trained Lucia to hunt demons. Every dawn she practiced in the cloister, learning to read a shift of weight and duck before the blow came.",
+    ],
+    [
+      "By candlelight",
+      "Sister Agness taught her the ancient rites of protection. At first, Lucia could sense evil only when it was close enough to touch.",
     ],
     [
       "Eighteen",
-      "On her eighteenth birthday, Lucia stood before the altar at Saint Gabriel’s.",
+      "By eighteen, Lucia could feel the presence of evil beyond the monastery walls. Her eyes shone a brighter blue.",
+    ],
+    [
+      "The ceremony",
+      "On Lucia’s eighteenth birthday, Mother Seraphina placed a staff in her hands before the altar at Saint Gabriel’s.",
     ],
     [
       "The first hunt",
@@ -49,5 +61,17 @@ export function memories(token) {
     ],
   ];
 }
-export const letter =
-  "My dearest child, I left you at the monastery because I could not keep you safe with me. I think of you every day. If I am alive when you read this, find me. There is more to your abilities than you know. With all my love and regret, your mother, Isabella.";
+
+// Isabella’s letter from Pride. Preserve manuscript wording and punctuation.
+export const letter = `My Dearest child,
+
+As I write these words, my heart aches with a mixture of sorrow and hope. I made a choice that has haunted me in many ways, but this was the darkness I have always feared. You see my child, there are forces in this world, shadows that lurk in corners unseen, which I could not shield you from if you stayed with me. Swaddled in innocence, this is the only way I can save you. The monastery, with its walls steeped in prayer and devotion, can protect you.
+
+Know that a day will not pass without the thought of you filling my mind and broken heart. As you come of age and stand at the threshold of discovering the truths that were hidden from you, I pray you understand why I chose this path.
+
+The darkness comes in many forms, even in love. I was compelled to leave you here from a mother’s deepest desire to protect her child, to offer you a chance at a life free from shadows that once threatened and engulfed us both.
+
+If I am alive when you read this, you will find me and you will find out the truth. There is more to your abilities than you know. I pray you will forgive me, you are our only hope to survival.
+
+With all my love and regret,
+Your mother, Isabella`;

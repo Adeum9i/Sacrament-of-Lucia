@@ -54,7 +54,18 @@ try {
     await p.click("#next");
     await p.click(mobile ? "[data-token=lavender]" : "[data-token=cross]");
     assert.match(await p.innerText("#copy"), mobile ? /sachet/ : /hammer/);
-    for (let i = 0; i < 4; i++) await p.click("#next");
+    for (const match of [
+      /demon/,
+      /cloister/,
+      /rites/,
+      /brighter blue/,
+      /staff/,
+      /hunt/,
+    ]) {
+      await p.click("#next");
+      assert.match(await p.innerText("#copy"), match);
+    }
+    await p.click("#next");
     await p.waitForSelector("#hud");
     await p.waitForTimeout(400);
     await p.screenshot({ path: "/tmp/game" + mobile + ".png" });
