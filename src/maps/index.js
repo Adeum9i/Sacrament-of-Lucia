@@ -1,33 +1,15 @@
-// Coordinates are projected pixels relative to the courtyard center.
-export const project = (i, j) => ({ x: (i - j) * 64, y: (i + j) * 32 });
-export const maps = new Map([
-  [
-    "court",
-    {
-      name: "Saint Gabriel’s Courtyard",
-      radius: 12,
-      spawn: { x: 0, y: 0 },
-      objects: [
-        [-3, 0],
-        [0, -3],
-        [3, 0],
-        [0, 3],
-        [-6, -6],
-        [6, 6],
-        [-6, 6],
-        [6, -6],
-        [0, 8],
-        [8, 0],
-        [-8, 0],
-        [0, -8],
-      ].map(([i, j], n) => ({
-        ...project(i, j),
-        kind: n < 4 ? "torch" : "cross",
-        radius: 42,
-      })),
-    },
-  ],
-]);
-export function newGame(id = "court") {
+// Projected pixels relative to the mosaic. The aisle widens past the columns.
+const chapel = {
+  name: "Saint Gabriel’s Chapel",
+  texture: "chapel",
+  bounds: { x: -768, y: -620, width: 1536, height: 1024 },
+  spawn: { x: 0, y: 0 },
+  contains(x, y) {
+    const halfWidth = Math.min(568, 420 + Math.max(0, y + 155) * 1.18);
+    return y >= -160 && y <= 340 && Math.abs(x) <= halfWidth;
+  },
+};
+export const maps = new Map([["chapel", chapel]]);
+export function newGame(id = "chapel") {
   return { version: 1, map: id, ...maps.get(id).spawn };
 }

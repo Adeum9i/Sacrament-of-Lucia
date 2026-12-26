@@ -250,3 +250,50 @@ aside {
     font-size: 12px;
   }
 }
+#hud {
+  background: radial-gradient(
+    ellipse at center,
+    transparent 49%,
+    #0c061146 85%,
+    #08040ec4
+  );
+}
+#place {
+  background: linear-gradient(90deg, #100918da, #140a1599, transparent);
+  padding: 10px 24px 10px 12px;
+  letter-spacing: 0.09em;
+  color: #ffe4b6;
+  border-left: 2px solid #cd9959;
+}
+#place:before {
+  content: "✠ ";
+  color: #e4b977;
+}
+#stick {
+  background: radial-gradient(#110a13a1, #180f1c77);
+  border: 1px solid #f6d398aa;
+  box-shadow:
+    inset 0 0 0 5px #190e1a88,
+    inset 0 0 0 6px #d4ac6d88,
+    0 2px 12px #0008;
+}
+#stick div {
+  background: radial-gradient(#955a36, #2e1421);
+  display: grid;
+  place-items: center;
+}
+#stick div:before {
+  content: "✥";
+  font-size: 24px;
+}
+#actions button {
+  box-shadow:
+    inset 0 0 0 3px #130b13,
+    inset 0 0 0 4px #99774277;
+}
+@media (max-width: 690px) {
+  #place {
+    letter-spacing: 0;
+    padding-right: 5px;
+  }
+}

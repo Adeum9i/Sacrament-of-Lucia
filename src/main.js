@@ -12,6 +12,8 @@ class Boot extends Phaser.Scene {
       (p) => (document.querySelector("progress").value = p),
     );
     this.load.image("portrait", "./assets/title.png");
+    this.load.image("chapel", "./assets/chapel.png");
+    this.load.image("lucia", "./assets/lucia.png");
   }
   create() {
     if (this.textures.exists("portrait"))

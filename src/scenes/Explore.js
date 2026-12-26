@@ -18,11 +18,16 @@ export class Explore extends Phaser.Scene {
     this.hero = lucia(this).setPosition(data.x, data.y);
     this.direction = controls(this, el("stick"));
     const camera = this.cameras.main;
-    const resize = () =>
-      camera.setZoom(Math.min(this.scale.height / 650, this.scale.width / 960));
-    resize();
+    const resize = () => {
+      const { width, height } = this.scale;
+      const b = this.map.bounds;
+      camera.setZoom(Math.max(height / 860, width / 1460));
+      camera.setBounds(b.x, b.y, b.width, b.height);
+      camera.setFollowOffset(0, Math.min(174, (height / camera.zoom) * 0.26));
+    };
     this.scale.on("resize", resize);
     camera.startFollow(this.hero);
+    resize();
     if (!reduced()) camera.fadeIn(360);
     el("place").textContent = this.map.name;
     el("hud").hidden = false;
@@ -62,10 +67,10 @@ export class Explore extends Phaser.Scene {
   update(time, delta) {
     if (this.leaving || innerHeight > innerWidth) return;
     const [x, y] = this.direction();
+    const oldX = this.state.x,
+      oldY = this.state.y;
     move(this.map, this.state, x, y, delta);
-    const bob = !reduced() && (x || y) ? Math.sin(time / 57) * 2 : 0;
     this.hero.setPosition(this.state.x, this.state.y).setDepth(this.state.y);
-    this.hero.scaleY = 1 + bob / 68;
-    if (x) this.hero.scaleX = Math.sign(x);
+    this.hero.step(this.state.x - oldX, this.state.y - oldY, reduced());
   }
 }

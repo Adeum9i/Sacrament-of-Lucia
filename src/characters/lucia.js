@@ -1,33 +1,35 @@
+import Phaser from "phaser";
 export function lucia(scene) {
-  const g = scene.add.graphics();
-  g.fillStyle(0x000000, 0.55).fillEllipse(0, 0, 51, 16);
-  g.fillStyle(0x171222).fillRect(-10, -26, 7, 26).fillRect(4, -26, 7, 26);
-  g.fillStyle(0x08080d).fillTriangle(0, -62, -26, -3, 22, -6);
-  g.fillStyle(0x34343d).fillTriangle(-5, -51, -23, -7, 2, -15);
-  g.fillStyle(0x15151b).fillRect(-8, -44, 18, 27);
-  g.fillStyle(0xc8c8cf)
-    .fillRect(-9, -31, 20, 3)
-    .fillRect(-2, -42, 3, 9)
-    .fillRect(-5, -40, 9, 2);
-  const angelBlue = 0x61caff;
-  g.fillStyle(0xe9d2b4)
-    .fillCircle(0, -54, 14)
-    .fillTriangle(-13, -57, -21, -26, 4, -49);
-  g.fillStyle(0xf2bc99).fillEllipse(4, -51, 16, 17);
-  g.fillStyle(0xffeac9).fillTriangle(-11, -59, 13, -63, -6, -48);
-  g.fillStyle(0xfff8e9).fillTriangle(-11, -59, -2, -66, -7, -60);
-  for (const x of [2, 10]) {
-    g.fillStyle(0x10182f).fillCircle(x, -52, 2.4);
-    g.fillStyle(angelBlue).fillCircle(x, -52, 1.7);
-  }
-  // Silver ring and suspended crystal on Lucia's staff.
-  g.fillStyle(0x111119).fillRect(22, -66, 4, 66).fillRect(8, -39, 17, 7);
-  g.fillStyle(0xc8c8cf).fillRect(22, -66, 1, 66).fillRect(21, -65, 6, 3);
-  g.fillStyle(0x308aff, 0.22).fillCircle(24, -74, 13);
-  g.lineStyle(2, 0xc8c8cf).strokeCircle(24, -74, 8);
-  g.fillStyle(angelBlue)
-    .fillTriangle(24, -81, 20, -74, 28, -74)
-    .fillTriangle(24, -67, 20, -74, 28, -74);
-  g.fillStyle(0xe1faff).fillEllipse(24, -74, 2, 8);
-  return g;
+  const texture = scene.textures.get("lucia");
+  // Each pose has a different cape width. Anchor to her feet.
+  const poses = [
+    [16, 414, 244, 359],
+    [433, 501, 773, 856],
+    [934, 602, 1315, 1446],
+  ];
+  poses.forEach(([left, width], i) => {
+    if (!texture.has("pose" + i))
+      texture.add("pose" + i, 0, left, 0, width, 948);
+  });
+  const shadow = scene.add.ellipse(0, 0, 96, 21, 0x11091b, 0.53);
+  const body = scene.add.image(0, 0, "lucia", "pose0").setScale(0.174);
+  const aura = scene.add.graphics();
+  for (let r = 40; r > 0; r -= 3)
+    aura.fillStyle(0x409bff, 0.063).fillCircle(0, 0, r);
+  aura.setBlendMode(Phaser.BlendModes.ADD);
+  const hero = scene.add.container(0, 0, [shadow, body, aura]);
+  let phase = 0;
+  hero.step = (dx, dy, still) => {
+    const distance = Math.hypot(dx, dy);
+    phase = distance ? phase + distance : 0;
+    const index = still ? 0 : [0, 1, 0, 2][Math.floor(phase / 24) % 4];
+    const [left, width, center, staff] = poses[index];
+    if (dx) hero.scaleX = Math.sign(dx);
+    body.setFrame("pose" + index).setOrigin((center - left) / width, 925 / 948);
+    aura.setPosition((staff - center) * body.scaleX, -142);
+    shadow.x = hero.x * 0.025 * hero.scaleX;
+    shadow.scaleX = 1 + Math.abs(hero.x) / 1300;
+  };
+  hero.step(0, 0, true);
+  return hero;
 }
