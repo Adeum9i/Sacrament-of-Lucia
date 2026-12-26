@@ -3,3 +3,7 @@ Add chapter definitions here when development begins. Reference maps by stable I
 ## Planned feature · Letters
 
 After Lucia first reads her birth mother’s letter, let the player reopen it from the journal anywhere, across maps, chapters and resumed saves. Use the saved readLetter flag to unlock the original text. For now it can be reread at the altar.
+
+## Story continuity
+
+An older nun finds newborn Lucia at Saint Gabriel’s Monastery. Use the opening illustration in public/assets/foundling.png as her visual reference.

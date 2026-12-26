@@ -47,12 +47,15 @@ export function prologue(saved, start) {
     el("skip").hidden = index === pages?.length - 1;
     const frame = [0, 1, 2, 4, 5, 3][index] ?? 1;
     art.style.backgroundImage =
-      frame === 4
-        ? 'url("./assets/title.png")'
-        : frame === 5
-          ? 'url("./assets/chapel.png")'
-          : 'url("./assets/prologue.png")';
-    art.style.backgroundSize = frame >= 4 ? "cover" : "200% 200%";
+      frame === 0
+        ? 'url("./assets/foundling.png")'
+        : frame === 4
+          ? 'url("./assets/title.png")'
+          : frame === 5
+            ? 'url("./assets/chapel.png")'
+            : 'url("./assets/prologue.png")';
+    art.style.backgroundSize =
+      frame === 0 || frame >= 4 ? "cover" : "200% 200%";
     art.style.backgroundPosition =
       frame === 4
         ? "80% center"

@@ -3,7 +3,7 @@ export function memories(token) {
   return [
     [
       "The midnight bell",
-      "The sisters of Saint Gabriel’s found a newborn on the monastery steps. A single word was stitched into her blanket in blue thread. Lucia.",
+      "An older nun found a newborn on the steps of Saint Gabriel’s Monastery. A single word was stitched into her blanket in blue thread. Lucia.",
     ],
     [
       "A home by the forge",
