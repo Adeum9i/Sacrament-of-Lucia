@@ -26,7 +26,7 @@
           ><button id="settings">Settings</button>
         </nav>
       </div>
-      <small>v0.0.3</small>
+      <small>v0.0.4</small>
     </section>
     <dialog id="options">
       <form method="dialog">
@@ -38,6 +38,30 @@
         <button>Back</button>
       </form>
     </dialog>
+    <section id="book" hidden>
+      <div id="painting"></div>
+      <div id="leaf">
+        <div id="folio"></div>
+        <h2 id="heading" tabindex="-1"></h2>
+        <p id="copy" aria-live="polite"></p>
+        <div id="choices">
+          <button data-token="cross">✠ Father’s iron cross</button>
+          <button data-token="lavender">❦ Mother’s lavender</button>
+          <button id="cancelBook">Menu</button>
+        </div>
+        <div id="reading" hidden>
+          <button id="previous">Back</button><button id="next">Next</button
+          ><button id="skip">Skip</button>
+        </div>
+      </div>
+    </section>
+    <dialog id="letter">
+      <form method="dialog">
+        <h2>In blue ink</h2>
+        <p id="message"></p>
+        <button>Close</button>
+      </form>
+    </dialog>
     <dialog id="confirm">
       <form method="dialog">
         <h2>New Game</h2>
@@ -46,7 +70,11 @@
       </form>
     </dialog>
     <section id="hud" hidden>
-      <div id="place"></div>
+      <div id="place">
+        <div id="location"></div>
+        <div id="objective"></div>
+      </div>
+      <button id="inspect" hidden>Read letter</button>
       <div id="actions">
         <button id="save">Save</button><button id="exit">Menu</button>
       </div>

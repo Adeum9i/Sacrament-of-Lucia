@@ -25,6 +25,11 @@ try {
     if (mobile) await p.check("#motion");
     await p.click("#options button");
     await p.click("#fresh");
+    await p.click(mobile ? "[data-token=lavender]" : "[data-token=cross]");
+    assert.match(await p.innerText("#copy"), /newborn/);
+    await p.waitForTimeout(460);
+    await p.screenshot({ path: "/tmp/baby" + mobile + ".png" });
+    for (let i = 0; i < 6; i++) await p.click("#next");
     await p.waitForSelector("#hud");
     await p.waitForTimeout(400);
     await p.screenshot({ path: "/tmp/game" + mobile + ".png" });
@@ -47,6 +52,7 @@ try {
     const read = () => p.evaluate(() => JSON.parse(localStorage["lucia.save"]));
     await p.click("#save");
     const saved = await read();
+    assert.equal(saved.keepsake, mobile ? "lavender" : "cross");
     console.log(mobile, saved);
     assert(saved.x > 10);
     await p.click("#exit");

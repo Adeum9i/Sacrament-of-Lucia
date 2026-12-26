@@ -1,11 +1,11 @@
+import { el, reduced } from "./dom.js";
+export { el, reduced } from "./dom.js";
 import { read, write, load } from "../systems/storage.js";
-import { newGame } from "../maps/index.js";
-export const el = (id) => document.getElementById(id);
+import { prologue } from "./prologue.js";
 const prefs = read("preferences");
 el("motion").checked =
   prefs?.motion ?? matchMedia("(prefers-reduced-motion: reduce)").matches;
 el("rightHand").checked = !!prefs?.right;
-export const reduced = () => el("motion").checked;
 function apply() {
   document.body.classList.toggle("reduced", reduced());
   el("stick").classList.toggle("right", el("rightHand").checked);
@@ -35,9 +35,5 @@ export function title(scene) {
     });
   }
   el("resume").onclick = () => start(saved);
-  el("fresh").onclick = () =>
-    saved ? el("confirm").showModal() : start(newGame());
-  el("confirm").onclose = () => {
-    if (el("confirm").returnValue === "yes") start(newGame());
-  };
+  el("fresh").onclick = () => prologue(saved, start);
 }

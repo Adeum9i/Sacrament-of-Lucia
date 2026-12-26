@@ -1,3 +1,4 @@
+import { letter } from "../chapters/prologue.js";
 import Phaser from "phaser";
 import { maps } from "../maps/index.js";
 import { render } from "../maps/render.js";
@@ -29,12 +30,26 @@ export class Explore extends Phaser.Scene {
     camera.startFollow(this.hero);
     resize();
     if (!reduced()) camera.fadeIn(360);
-    el("place").textContent = this.map.name;
+    el("location").textContent = this.map.name;
     el("hud").hidden = false;
     const status = document.querySelector("output");
     status.textContent = "";
     let timer;
     const save = () => write("save", this.state);
+    const objective = () => {
+      el("objective").textContent = this.state.readLetter
+        ? "Lead · The drowned bell tower"
+        : "Approach the altar";
+    };
+    objective();
+    el("inspect").onclick = () => {
+      el("message").textContent = letter;
+      el("letter").showModal();
+      this.state.readLetter = true;
+      objective();
+      if (!save()) status.textContent = "Storage unavailable";
+    };
+    el("inspect").hidden = true;
     el("save").onclick = () => {
       status.textContent = save() ? "Progress saved" : "Storage unavailable";
       timer?.remove();
@@ -65,12 +80,13 @@ export class Explore extends Phaser.Scene {
     if (!save()) status.textContent = "Storage unavailable";
   }
   update(time, delta) {
-    if (this.leaving || innerHeight > innerWidth) return;
+    if (this.leaving || el("letter").open || innerHeight > innerWidth) return;
     const [x, y] = this.direction();
     const oldX = this.state.x,
       oldY = this.state.y;
     move(this.map, this.state, x, y, delta);
     this.hero.setPosition(this.state.x, this.state.y);
+    el("inspect").hidden = this.state.y > -95 || Math.abs(this.state.x) > 145;
     this.hero.step(this.state.x - oldX, this.state.y - oldY, reduced());
   }
 }

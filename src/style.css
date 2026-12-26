@@ -297,3 +297,105 @@ aside {
     padding-right: 5px;
   }
 }
+#book:not([hidden]) {
+  display: grid;
+  grid-template-columns: min(49vw, 100dvh) 1fr;
+  background: radial-gradient(ellipse at 70% 30%, #2d1619, #090709 66%);
+}
+#painting {
+  height: min(100dvh, 49vw);
+  align-self: center;
+  mask-image: linear-gradient(to right, black 75%, transparent);
+}
+#leaf {
+  align-self: center;
+  max-height: 100dvh;
+  overflow: auto;
+  touch-action: pan-y;
+  padding: 4vh max(5vw, env(safe-area-inset-right)) 4vh 2vw;
+}
+#folio {
+  letter-spacing: 0.23em;
+  font-size: clamp(11px, 1.2vw, 18px);
+  color: #d2a26b;
+}
+#heading {
+  font:
+    400 clamp(22px, 3.4vw, 58px) "Cinzel Decorative",
+    serif;
+  margin: 2vh 0;
+  outline: none;
+}
+#copy,
+#message {
+  font:
+    clamp(16px, 2vw, 30px)/1.45 Georgia,
+    serif;
+  color: #f7e5d0;
+  margin: 2vh 0 4vh;
+}
+#letter {
+  max-width: min(90vw, 640px);
+  touch-action: pan-y;
+}
+#message {
+  font-size: clamp(16px, 1.5vw, 21px);
+}
+#book button {
+  letter-spacing: 0.06em;
+  width: 100%;
+  font-size: clamp(13px, 1.5vw, 22px);
+}
+#choices button[data-token],
+#next,
+#inspect {
+  background: #521c1e99;
+  border: 1px solid #ba8857;
+}
+#choices button + button {
+  margin-top: 1vh;
+}
+#reading:not([hidden]) {
+  display: flex;
+  align-items: center;
+}
+#reading #next {
+  flex: 2;
+}
+#reading #previous,
+#reading #skip {
+  flex: 1;
+}
+#place:before {
+  float: left;
+  margin-right: 7px;
+}
+#objective {
+  font: italic 15px Georgia;
+  color: #ffe6bd;
+  letter-spacing: 0;
+}
+#inspect {
+  position: absolute;
+  pointer-events: auto;
+  bottom: 8%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: auto;
+  padding: 0 1em;
+  background: #370f13ee;
+}
+button[hidden] {
+  display: none;
+}
+@media (max-height: 360px) {
+  #leaf {
+    padding-block: 1vh;
+  }
+  #copy {
+    margin: 1vh 0;
+  }
+  #heading {
+    margin: 1vh 0;
+  }
+}

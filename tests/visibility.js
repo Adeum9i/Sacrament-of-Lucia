@@ -22,10 +22,12 @@ try {
   });
   await page.goto("http://localhost:4173");
   await page.click("#fresh");
+  await page.click("[data-token=cross]");
+  await page.click("#skip");
   await page.waitForSelector("#hud");
   await page.waitForTimeout(500);
   for (const key of ["w", "s"]) {
-    await page.keyboard.press(key, { delay: key === "w" ? 600 : 1400 });
+    await page.keyboard.press(key, { delay: key === "w" ? 1000 : 1700 });
     await page.click("#save");
     const [y, layer] = await page.evaluate(() => [
       JSON.parse(localStorage["lucia.save"]).y,
@@ -34,7 +36,16 @@ try {
     console.log({ y, layer });
     assert(key === "w" ? y < 0 : y > 0);
     assert.equal(layer, "Lucia");
+    if (key === "w") {
+      await page.click("#inspect");
+      assert.match(await page.innerText("#message"), /river/);
+      await page.click("#letter button");
+    }
   }
+  await page.reload();
+  await page.click("#resume");
+  await page.waitForSelector("#hud");
+  assert.match(await page.innerText("#objective"), /bell tower/);
 } finally {
   await browser.close();
 }
