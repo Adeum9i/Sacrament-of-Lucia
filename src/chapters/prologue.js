@@ -11,14 +11,26 @@ export function memories(token) {
     ],
     [
       "Sixteen winters",
-      "At sixteen, Lucia returned from the market with a basket of groceries. Her home was on fire. Her parents had been murdered. The sisters were already there to take her back to Saint Gabriel’s. They had always known someone would come for the family.",
+      "At sixteen, Lucia returned from the market with a basket of groceries. Her home was on fire. She found both her parents dead.",
+    ],
+    [
+      "The road to Saint Gabriel’s",
+      "Lucia ran all the way to the monastery. She barely had enough breath left to call for Sister Agness.",
+    ],
+    [
+      "At the gate",
+      "“Sister Agness, my mother and father… I found them. They’re dead.” Agness held her close. “Come inside, Lucia. You can stay with us.”",
+    ],
+    [
+      "Isabella’s letter",
+      "That night, Mother Seraphina showed Lucia a letter. “Your birth mother left this for you. Her name was Isabella. She left you here because she believed we could keep you safe.”",
     ],
     [
       "A keepsake",
-      "As the sisters led Lucia away, which memory of her parents did she hold on to?",
+      "That night at Saint Gabriel’s, which memory of home did Lucia hold on to?",
     ],
     [
-      "The road home",
+      "A memory of home",
       forge
         ? "Lucia thought of the dent in the iron cross. She remembered the day her hammer slipped and her father told her to leave the mark."
         : "Lucia remembered the scent of the lavender sachet. For a moment she was back in the kitchen, threading a needle while her mother stripped lavender from the stems.",
@@ -38,4 +50,4 @@ export function memories(token) {
   ];
 }
 export const letter =
-  "My Lucia, if you wish to find me, follow the river to the drowned bell tower. A demon there can speak in my voice. If you hear me calling from the water, keep walking.";
+  "My dearest child, I left you at the monastery because I could not keep you safe with me. I think of you every day. If I am alive when you read this, find me. There is more to your abilities than you know. With all my love and regret, your mother, Isabella.";

@@ -37,14 +37,14 @@ try {
     assert.equal(layer, "Lucia");
     if (key === "w") {
       await page.click("#inspect");
-      assert.match(await page.innerText("#message"), /river/);
+      assert.match(await page.innerText("#message"), /Isabella/);
       await page.click("#letter button");
     }
   }
   await page.reload();
   await page.click("#resume");
   await page.waitForSelector("#hud");
-  assert.match(await page.innerText("#objective"), /bell tower/);
+  assert.match(await page.innerText("#objective"), /Find Isabella/);
 } finally {
   await browser.close();
 }

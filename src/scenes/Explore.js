@@ -38,7 +38,7 @@ export class Explore extends Phaser.Scene {
     const save = () => write("save", this.state);
     const objective = () => {
       el("objective").textContent = this.state.readLetter
-        ? "Lead · The drowned bell tower"
+        ? "Find Isabella"
         : "Approach the altar";
     };
     objective();

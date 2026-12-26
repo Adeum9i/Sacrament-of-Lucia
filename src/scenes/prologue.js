@@ -8,7 +8,7 @@ export function prologue(saved, start) {
     menu = el("title"),
     art = el("painting");
   menu.hidden = true;
-  const choice = 3;
+  const choice = 6;
   let index = 0,
     keepsake,
     pages = memories();
@@ -47,16 +47,21 @@ export function prologue(saved, start) {
     const panels = [
       ["foundling", "center"],
       ["prologue", "right top"],
-      ["fire", "center"],
+      ["fire", "left top"],
+      ["fire", "right top"],
+      ["fire", "left bottom"],
+      ["fire", "right bottom"],
       ["prologue", "right top"],
-      ["fire", "right center"],
+      ["prologue", "right top"],
       ["title", "80% center"],
       ["chapel", "center top"],
       ["prologue", "right bottom"],
     ];
     const [asset, position] = panels[index];
     art.style.backgroundImage = 'url("./assets/' + asset + '.png")';
-    art.style.backgroundSize = asset === "prologue" ? "200% 200%" : "cover";
+    art.style.backgroundSize = ["prologue", "fire"].includes(asset)
+      ? "200% 200%"
+      : "cover";
     art.style.backgroundPosition = position;
     if (!reduced())
       art.animate([{ opacity: 0.3 }, { opacity: 1 }], { duration: 420 });

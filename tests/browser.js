@@ -43,8 +43,14 @@ try {
     await p.click("#next");
     assert.match(
       await p.innerText("#copy"),
-      /market.*groceries.*on fire.*sisters were already there/,
+      /market.*groceries.*on fire.*parents dead/,
     );
+    await p.click("#next");
+    assert.match(await p.innerText("#copy"), /ran.*monastery/);
+    await p.click("#next");
+    assert.match(await p.innerText("#copy"), /Sister Agness.*dead/);
+    await p.click("#next");
+    assert.match(await p.innerText("#copy"), /Seraphina.*letter.*Isabella/);
     await p.click("#next");
     await p.click(mobile ? "[data-token=lavender]" : "[data-token=cross]");
     assert.match(await p.innerText("#copy"), mobile ? /sachet/ : /hammer/);
