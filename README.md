@@ -4,7 +4,7 @@ Lucia has platinum blonde hair, angel-blue eyes and an all-black outfit. She car
 
 ## The Sacrament of Lucia · 0.0.4
 
-Use Node 24. Run `npm ci`, then `npm run dev`. Rotate phones to landscape. Choose a keepsake in New Game, read or skip the illustrated prologue, then explore Saint Gabriel’s Chapel with WASD, arrows or the lower joystick. Settings can move the joystick to the right and reduce animation.
+Use Node 24. Run `npm ci`, then `npm run dev`. Rotate phones to landscape. Start New Game with Lucia’s childhood, choose a keepsake after the burial, then explore Saint Gabriel’s Chapel with WASD, arrows or the lower joystick. Settings can move the joystick to the right and reduce animation.
 
 Save records the keepsake, letter progress, current map and position in one browser-local slot. Starting a replacement game, returning to Menu and hiding the page also save. Continue restores valid version 1 data on the same origin. Older courtyard saves start at the chapel mosaic. Clearing site data removes progress. With blocked storage the game remains playable for the session.
 

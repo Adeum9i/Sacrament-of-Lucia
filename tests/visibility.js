@@ -22,6 +22,7 @@ try {
   });
   await page.goto("http://localhost:4173");
   await page.click("#fresh");
+  await page.click("#skip");
   await page.click("[data-token=cross]");
   await page.click("#skip");
   await page.waitForSelector("#hud");

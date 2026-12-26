@@ -7,16 +7,21 @@ export function memories(token) {
     ],
     [
       "A home by the forge",
-      "A blacksmith and his wife, the village herbalist, adopted Lucia. " +
-        (forge
-          ? "Her father taught her to strike iron between breaths. Together they forged a tiny cross from his first broken hammer."
-          : "Her mother taught her to gather lavender before dawn. Every winter they sewed a fresh sachet to tuck beneath Lucia’s pillow."),
+      "A blacksmith and his wife, the village herbalist, adopted Lucia. Her father guided her hammer as they forged a tiny iron cross. Each winter, she and her mother sewed a lavender sachet for her pillow.",
     ],
     [
       "Sixteen winters",
-      "Lucia came home to a cold forge. Someone had murdered both her parents. After the burial, she took " +
-        (forge ? "the iron cross" : "the last lavender sachet") +
-        " and walked through the rain to Saint Gabriel’s.",
+      "At sixteen, Lucia came home to a cold forge. Someone had murdered both her parents. She buried them side by side. Long after the rain began, she stood between their graves.",
+    ],
+    [
+      "A keepsake",
+      "After the burial, Lucia set out for Saint Gabriel’s. What did she carry to remember her parents by?",
+    ],
+    [
+      "The road home",
+      forge
+        ? "As she walked, Lucia ran her thumb over a dent in the iron cross. She remembered the day her hammer slipped and her father told her to leave the mark."
+        : "As she walked, Lucia pressed the sachet to her cheek. For a moment she was back in the kitchen, threading a needle while her mother stripped lavender from the stems.",
     ],
     [
       "The confession",

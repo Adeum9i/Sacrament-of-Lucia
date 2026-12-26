@@ -8,9 +8,10 @@ export function prologue(saved, start) {
     art = el("painting");
   menu.hidden = true;
   book.hidden = false;
-  let index = -1,
+  const choice = 3;
+  let index = 0,
     keepsake,
-    pages;
+    pages = memories();
   function close() {
     book.hidden = true;
     menu.hidden = false;
@@ -31,21 +32,19 @@ export function prologue(saved, start) {
     start({ ...newGame(), keepsake });
   }
   function show() {
-    const setup = index < 0;
-    const [heading, copy] = setup
-      ? ["A keepsake", "Which memory of home will Lucia carry with her?"]
-      : pages[index];
-    el("choices").hidden = !setup;
-    el("reading").hidden = setup;
-    el("folio").textContent = setup
-      ? "New Game"
-      : "Prologue   ✦   " + (index + 1) + " / " + pages.length;
+    const choosing = index === choice;
+    const [heading, copy] = pages[index];
+    el("choices").hidden = !choosing;
+    el("reading").hidden = choosing;
+    el("previous").textContent = index === 0 ? "Menu" : "Back";
+    el("folio").textContent =
+      "Prologue   ✦   " + (index + 1) + " / " + pages.length;
     el("heading").textContent = heading;
     el("copy").textContent = copy;
     el("next").textContent =
       index === pages?.length - 1 ? "Enter chapel" : "Next";
     el("skip").hidden = index === pages?.length - 1;
-    const frame = [0, 1, 2, 4, 5, 3][index] ?? 1;
+    const frame = [0, 1, 2, 1, 2, 4, 5, 3][index] ?? 1;
     art.style.backgroundImage =
       frame === 0
         ? 'url("./assets/foundling.png")'
@@ -73,12 +72,16 @@ export function prologue(saved, start) {
     button.onclick = () => {
       keepsake = button.dataset.token;
       pages = memories(keepsake);
-      index = 0;
+      index = choice + 1;
       show();
     };
   }
-  el("cancelBook").onclick = close;
+  el("cancelBook").onclick = () => {
+    index--;
+    show();
+  };
   el("previous").onclick = () => {
+    if (index === 0) return close();
     index--;
     show();
   };
@@ -89,6 +92,11 @@ export function prologue(saved, start) {
       show();
     }
   };
-  el("skip").onclick = finish;
+  el("skip").onclick = () => {
+    if (index < choice) {
+      index = choice;
+      show();
+    } else finish();
+  };
   show();
 }
