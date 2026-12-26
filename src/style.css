@@ -399,3 +399,27 @@ button[hidden] {
     margin: 1vh 0;
   }
 }
+#cinema {
+  background: black;
+}
+#film {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+#cinema div {
+  position: absolute;
+  top: max(6px, env(safe-area-inset-top));
+  right: max(12px, env(safe-area-inset-right));
+  display: flex;
+  gap: 5px;
+}
+#cinema button {
+  background: #120c10bb;
+  border-color: #b78d5988;
+  width: auto;
+  height: 44px;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  padding: 0 14px;
+}

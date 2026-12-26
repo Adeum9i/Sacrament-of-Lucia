@@ -25,6 +25,12 @@ try {
     if (mobile) await p.check("#motion");
     await p.click("#options button");
     await p.click("#fresh");
+    if (!mobile) {
+      await p.waitForFunction(
+        () => document.querySelector("#film").currentTime > 0.15,
+      );
+      await p.click("#readFilm");
+    }
     assert(await p.isHidden("#choices"));
     assert.match(await p.innerText("#copy"), /newborn/);
     await p.waitForTimeout(460);

@@ -1,3 +1,4 @@
+import { playFilm } from "./film.js";
 import { memories } from "../chapters/prologue.js";
 import { newGame } from "../maps/index.js";
 import { el, reduced } from "./dom.js";
@@ -7,7 +8,6 @@ export function prologue(saved, start) {
     menu = el("title"),
     art = el("painting");
   menu.hidden = true;
-  book.hidden = false;
   const choice = 3;
   let index = 0,
     keepsake,
@@ -82,6 +82,7 @@ export function prologue(saved, start) {
   };
   el("previous").onclick = () => {
     if (index === 0) return close();
+
     index--;
     show();
   };
@@ -98,5 +99,21 @@ export function prologue(saved, start) {
       show();
     } else finish();
   };
-  show();
+  function read() {
+    book.hidden = false;
+    show();
+  }
+  if (reduced()) read();
+  else
+    playFilm(
+      "opening",
+      () => {
+        if (saved) {
+          index = pages.length - 1;
+          read();
+        }
+        finish();
+      },
+      read,
+    );
 }

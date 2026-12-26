@@ -1,0 +1,206 @@
+// Run from the project root with FFmpeg, fontconfig and Noto Serif installed.
+import { execFileSync } from "node:child_process";
+import { mkdtempSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+const work = mkdtempSync(tmpdir() + "/lucia-");
+const baby = ["foundling", 0, 0, 1254];
+const home = ["prologue", 630, 0, 620];
+const graves = ["prologue", 0, 630, 620];
+const gates = ["prologue", 630, 630, 620];
+const abbey = ["chapel", 0, 0, 1536];
+const films = {
+  childhood: [
+    [
+      baby,
+      0.25,
+      "An older nun found a newborn in the snow",
+      "on the steps of Saint Gabriel’s Monastery.",
+    ],
+    [
+      baby,
+      0.68,
+      "Lucia’s name was stitched into her blanket.",
+      "Tucked inside was a letter from her mother.",
+    ],
+    [
+      home,
+      0.04,
+      "A blacksmith and his wife, the village herbalist,",
+      "took Lucia home and raised her as their own.",
+    ],
+    [
+      home,
+      0.32,
+      "Her father guided her hammer as they forged",
+      "a little iron cross together.",
+    ],
+    [
+      home,
+      0.49,
+      "Each winter, she and her mother sewed a sachet",
+      "of dried lavender to keep beneath her pillow.",
+    ],
+    [
+      graves,
+      0.04,
+      "At sixteen, Lucia came home to a cold forge.",
+      "Someone had murdered both her parents.",
+    ],
+    [
+      graves,
+      0.78,
+      "She buried them side by side.",
+      "It was still raining when she left.",
+    ],
+  ],
+  calling: [
+    [
+      abbey,
+      0,
+      "Lucia returned to Saint Gabriel’s.",
+      "There, the abbess told her the truth.",
+    ],
+    [
+      ["title", 0, 0, 1664],
+      0,
+      "“Your birth mother was human, Lucia.",
+      "Your father was a demon.”",
+    ],
+    [
+      gates,
+      0.03,
+      "For two years the sisters trained her to hunt",
+      "the very creatures whose blood she shared.",
+    ],
+    [
+      abbey,
+      0.23,
+      "On her eighteenth birthday, the abbess laid",
+      "her mother’s letter on the altar.",
+    ],
+    [
+      gates,
+      0.25,
+      "Lucia took up her staff. Her search for her mother",
+      "would begin with the words inside that letter.",
+    ],
+  ],
+};
+for (const [film, shots] of Object.entries({
+  opening: [...films.childhood, ...films.calling],
+})) {
+  const list = [];
+  for (const [i, [[art, x, y, w], focus, a, b]] of shots.entries()) {
+    const path = work + "/" + film + i;
+    const h = 2 * Math.floor((w * 9) / 32);
+    const height = art === "chapel" ? 1024 : art === "title" ? 940 : w;
+    const start = 2 * Math.floor((y + (height - h) * focus) / 2);
+    const lines = [a, b].map((line, n) => {
+      writeFileSync(path + n + ".txt", line);
+      return (
+        "drawtext=font=Noto Serif:textfile=" +
+        path +
+        n +
+        ".txt:fontsize=36:fontcolor=0xfff1d5:shadowcolor=black:shadowy=2:x=(w-text_w)/2:y=" +
+        (575 + n * 50)
+      );
+    });
+    const zoom = i % 2 ? "1.065-on*0.00055" : "1+on*0.00055";
+    const filters = [
+      "crop=" + [w, h, x, start].join(":"),
+      "scale=3200:1800",
+      "format=yuv444p",
+      "zoompan=z='" +
+        zoom +
+        "':x='(iw-iw/zoom)/2':y='(ih-ih/zoom)/2':d=120:s=1280x720:fps=24",
+      "setsar=1",
+      ...Array.from(
+        { length: 30 },
+        (_, j) =>
+          "drawbox=y=" +
+          (420 + j * 10) +
+          ":w=iw:h=10:color=black@" +
+          0.8 * Math.min(j / 16, 1) +
+          ":t=fill",
+      ),
+      ...lines,
+      "fade=in:d=0.35",
+      "fade=out:st=4.6:d=0.4",
+    ];
+    execFileSync("ffmpeg", [
+      "-loglevel",
+      "error",
+      "-y",
+      "-i",
+      "public/assets/" + art + ".png",
+      "-vf",
+      filters.join(","),
+      "-pix_fmt",
+      "yuv420p",
+      "-c:v",
+      "libx264",
+      "-preset",
+      "veryfast",
+      "-crf",
+      "20",
+      "-threads",
+      "4",
+      path + ".mp4",
+    ]);
+    list.push("file '" + path + ".mp4'");
+  }
+  const card = work + "/ending.mp4";
+  const closing = [
+    "scale=1280:720,setsar=1",
+    "drawbox=w=iw:h=ih:color=black@0.75:t=fill",
+    "drawtext=font=Noto Serif:text='THE JOURNEY BEGINS':fontsize=78:fontcolor=0xffda94:x=(w-text_w)/2:y=228",
+    "drawbox=x=385:y=355:w=510:h=2:color=0xbc905f:t=fill",
+    "drawtext=font=Noto Serif:text='Find your mother.':fontsize=40:fontcolor=0xffefd7:x=(w-text_w)/2:y=395",
+    "drawtext=font=Noto Serif:text='Hunt the demons that prey on the living.':fontsize=40:fontcolor=0xffefd7:x=(w-text_w)/2:y=455",
+    "fade=in:d=0.6",
+    "fade=out:st=4.4:d=0.6",
+  ];
+  execFileSync("ffmpeg", [
+    "-loglevel",
+    "error",
+    "-loop",
+    "1",
+    "-framerate",
+    "24",
+    "-i",
+    "public/assets/title.png",
+    "-vf",
+    closing.join(","),
+    "-t",
+    "5",
+    "-pix_fmt",
+    "yuv420p",
+    "-c:v",
+    "libx264",
+    "-preset",
+    "veryfast",
+    "-crf",
+    "20",
+    "-threads",
+    "4",
+    card,
+  ]);
+  list.push("file '" + card + "'");
+  writeFileSync(work + "/list", list.join("\n"));
+  execFileSync("ffmpeg", [
+    "-loglevel",
+    "error",
+    "-y",
+    "-f",
+    "concat",
+    "-safe",
+    "0",
+    "-i",
+    work + "/list",
+    "-c",
+    "copy",
+    "-movflags",
+    "+faststart",
+    "public/assets/" + film + ".mp4",
+  ]);
+}
