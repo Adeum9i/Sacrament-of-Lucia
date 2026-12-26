@@ -1,5 +1,6 @@
 # Sacrament-of-Lucia
 A gothic dark fantasy RPG following Lucia, a half-demon nun confronting the seven deadly sins.
+Lucia has black hair, angel-blue eyes and an all-black outfit. She carries a staff with a silver ring and a blue crystal.
 
 ## The Sacrament of Lucia · 0.0.1
 
